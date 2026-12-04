@@ -5,6 +5,7 @@
 <a href="https://www.linkedin.com/in/rafaella-borges-031603211"><img src="assets/02-botao-linkedin.svg" height="40" alt="LinkedIn" /></a>
 <a href="mailto:rafaellaborges137@gmail.com"><img src="assets/02-botao-email.svg" height="40" alt="E-mail" /></a>
 <a href="https://github.com/rafaellaborges137-lang"><img src="assets/02-botao-github.svg" height="40" alt="GitHub" /></a>
+<a href="https://rafaellaborges137-lang.github.io"><img src="assets/02-botao-portfolio.svg" height="40" alt="Portfólio" /></a>
 
 <img src="assets/03-sobre.svg" width="100%" alt="Sobre mim: estudante de Engenharia de Software na UnB, com foco em inteligência artificial e análise de dados. Estagiária em IA na ANEEL, residente em IA na Residência em TIC 21 (Instituto Eldorado) e instrutora de programação web no Programadores do Futuro." />
 
@@ -25,5 +26,6 @@
 
 <a href="https://www.linkedin.com/in/rafaella-borges-031603211"><img src="assets/02-botao-linkedin.svg" height="40" alt="LinkedIn" /></a>
 <a href="mailto:rafaellaborges137@gmail.com"><img src="assets/02-botao-email.svg" height="40" alt="E-mail" /></a>
+<a href="https://rafaellaborges137-lang.github.io"><img src="assets/02-botao-portfolio.svg" height="40" alt="Portfólio" /></a>
 
 </div>
