@@ -9,6 +9,7 @@ fontes. As fontes (Bungee, Pinyon Script e Poppins, licença OFL) são baixadas
 do repositório google/fonts na primeira execução e ficam em gerador/fontes/,
 fora do Git.
 """
+import bisect
 import html
 import math
 import random
@@ -517,23 +518,110 @@ def banner(lang):
     k1 = d1 / tot
     t1, t2, t3 = 3.0, 7.4, 9.4  # chega, sai, some
     kt = f"0;{t1 / T:.4f};{t2 / T:.4f};{t3 / T:.4f};1"
-    splines = ".2 .7 .3 1;0 0 1 1;.6 0 .9 .5;0 0 1 1"
+    curvas = [(.2, .7, .3, 1), (0, 0, 1, 1), (.6, 0, .9, .5), (0, 0, 1, 1)]
+    splines = ";".join(" ".join(f"{v:g}" for v in c) for c in curvas)
     tempo = f'dur="{T}s" repeatCount="indefinite" keyTimes="{kt}" calcMode="spline" keySplines="{splines}"'
     mov = f'<animateMotion path="{caminho_voo}" keyPoints="0;{k1:.4f};{k1:.4f};1;1" {tempo}'
 
-    # rastro: cinco faixas (o mesmo trajeto deslocado na vertical) com um tracejado que termina na cauda
+    # rastro: cinco faixas (o mesmo trajeto deslocado na vertical) com um tracejado que termina logo atrás da cauda
     L, faixa_w = 560, 6.4
     cores = [LIME, SKY, HOT, PINK, VIO]
-    desloc = f'<animate attributeName="stroke-dashoffset" values="{L};{num(L - d1)};{num(L - d1)};{num(L - tot)};{num(L - tot)}" {tempo}/>'
+    # bico: um funil curto que viaja com a baleia. As faixas saem juntas da cauda, abrem até a largura do
+    # rastro em BA unidades e seguram essa largura por BS; o rastro termina no meio desse trecho, escondido.
+    BA, BS = 40, 8
+    fim_rastro = BA + BS / 2
+    ofs = [L + fim_rastro - d for d in (0, d1, d1, tot, tot)]
+    desloc = f'<animate attributeName="stroke-dashoffset" values="{";".join(num(o) for o in ofs)}" {tempo}/>'
 
     def rastro(animado):
         out = ""
         for i, c in enumerate(cores):
             dy = (i - 2) * faixa_w
-            off = L if animado else L - d1
+            off = ofs[0] if animado else ofs[1]
             out += (f'<path d="{caminho_voo}" transform="translate(0 {num(dy)})" fill="none" stroke="{c}" '
-                    f'stroke-width="{num(faixa_w + .6)}" stroke-dasharray="{L} 99999" stroke-dashoffset="{num(off)}" '
-                    f'opacity=".92">{desloc if animado else ""}</path>')
+                    f'stroke-width="{num(faixa_w + .6)}" stroke-dasharray="{L} 99999" stroke-dashoffset="{num(off)}">'
+                    f'{desloc if animado else ""}</path>')
+        return out
+
+    # O bico não gira com a baleia: aponta da cauda para o fim do rastro (a corda do trajeto) e desloca as
+    # faixas na vertical, como o rastro. Assim as duas partes se encontram sem degrau mesmo nas curvas.
+    # O ângulo muda ao longo do voo, então é calculado em amostras com o mesmo ritmo do animateMotion.
+    pontos, acum = [ini], [0.0]
+    ant = ini
+    for c1, c2, fim in segs:
+        for j in range(1, 601):
+            q = bezier(ant, c1, c2, fim, j / 600)
+            acum.append(acum[-1] + math.dist(pontos[-1], q))
+            pontos.append(q)
+        ant = fim
+
+    def no_trajeto(dist):
+        if dist <= 0:  # antes do início: segue a tangente de saída
+            (ax, ay), (bx_, by_) = pontos[0], pontos[1]
+            k = dist / (acum[1] or 1)
+            return ax + (bx_ - ax) * k, ay + (by_ - ay) * k
+        j = min(bisect.bisect_left(acum, dist), len(acum) - 1)
+        k = (dist - acum[j - 1]) / ((acum[j] - acum[j - 1]) or 1)
+        (ax, ay), (bx_, by_) = pontos[j - 1], pontos[j]
+        return ax + (bx_ - ax) * k, ay + (by_ - ay) * k
+
+    def ritmo(c, p):
+        """keySpline de SMIL: acha o parâmetro em que x vale p e devolve y."""
+        lo, hi = 0.0, 1.0
+        for _ in range(40):
+            m = (lo + hi) / 2
+            if 3 * (1 - m) ** 2 * m * c[0] + 3 * (1 - m) * m * m * c[2] + m ** 3 < p:
+                lo = m
+            else:
+                hi = m
+        m = (lo + hi) / 2
+        return 3 * (1 - m) ** 2 * m * c[1] + 3 * (1 - m) * m * m * c[3] + m ** 3
+
+    def distancia(tt):
+        tempos, dists = (0, t1, t2, t3, T), (0, d1, d1, tot, tot)
+        for j in range(4):
+            if tt <= tempos[j + 1]:
+                p = (tt - tempos[j]) / (tempos[j + 1] - tempos[j])
+                return dists[j] + (dists[j + 1] - dists[j]) * ritmo(curvas[j], p)
+        return tot
+
+    def quadro(dist):
+        """Ângulo da corda (graus) e escala em x para skewY(ang) scale(esc 1)."""
+        (ax, ay), (bx_, by_) = no_trajeto(dist), no_trajeto(dist - fim_rastro)
+        ang = math.atan2(ay - by_, ax - bx_)
+        return math.degrees(ang), math.hypot(ax - bx_, ay - by_) / fim_rastro * math.cos(ang)
+
+    def bico_animado(amostras=240):
+        q = [quadro(distancia(j * T / amostras)) for j in range(amostras + 1)]
+        rep = f'dur="{T}s" repeatCount="indefinite"'
+        return (f'<g>{mov}/>'
+                f'<g><animateTransform attributeName="transform" type="skewY" values="{";".join(f"{a:.3f}" for a, _ in q)}" {rep}/>'
+                f'<g><animateTransform attributeName="transform" type="scale" values="{";".join(f"{e:.4f} 1" for _, e in q)}" {rep}/>'
+                f'{bico()}</g></g></g>')
+
+    def bico_parado():
+        a, e = quadro(d1)
+        return f'<g transform="translate(960 520) skewY({a:.3f}) scale({e:.4f} 1)">{bico()}</g>'
+
+    def bico():
+        """Faixas com x para a frente e a cauda em 0, de baixo da cauda até a junção com o rastro."""
+        frente = 12
+        xs = [frente - k * 2 for k in range((frente + BA) // 2 + 1)] + [-(BA + BS)]
+
+        def forma(x):
+            u = min(max((frente - x) / (frente + BA), 0), 1)
+            m = u * u * (3 - 2 * u)
+            return .3 + .7 * m, -2.5 * (1 - m)  # escala da largura e centro (a ponta da cauda fica um pouco acima)
+
+        out = ""
+        for i, c in enumerate(cores):
+            a, b = (i - 2.5) * faixa_w - .3, (i - 1.5) * faixa_w + .3
+            cima, baixo = [], []
+            for x in xs:
+                f, yc = forma(x)
+                cima.append(f"{num(x)} {num(yc + a * f)}")
+                baixo.append(f"{num(x)} {num(yc + b * f)}")
+            out += f'<path d="M{"L".join(cima)}L{"L".join(reversed(baixo))}Z" fill="{c}"/>'
         return out
 
     # gotas do splash, saindo do espiráculo
@@ -598,13 +686,13 @@ def banner(lang):
     )
     voo = (
         f'<g id="voo"><g>{flutua}'
-        f'<g mask="url(#somir)">{rastro(True)}</g>'
+        f'<g mask="url(#somir)">{rastro(True)}{bico_animado()}</g>'
         f'<g>{mov} rotate="auto"/>{corpo_baleia(vida_anim)}</g>'
         f'<g>{mov}/>{baloes}</g></g></g>'
     )
     # versão parada, para quem pediu menos movimento no sistema
     parada = (
-        f'<g id="parada"><g mask="url(#somir2)">{rastro(False)}</g>'
+        f'<g id="parada"><g mask="url(#somir2)">{rastro(False)}{bico_parado()}</g>'
         f'<g transform="translate(960 520)">{corpo_baleia(None)}{balao(f1, bx, by)}</g></g>'
     )
 
