@@ -64,6 +64,9 @@ TEXTOS = {
         "fala_contato": "Bora conversar?",
         "email": "E-mail",
         "portfolio": "Portfólio",
+        "fala_trajetoria": "Da manutenção de aviões à IA: tá tudo aqui.",
+        "fala_projetos": "Começa pelo detector de fake news: fiz o modelo, a API e a extensão.",
+        "titulo_trajetoria": "Formação e experiência",
     },
     "en": {
         "canto": "Software Engineering",
@@ -82,13 +85,44 @@ TEXTOS = {
         "fala_contato": "Let’s talk?",
         "email": "Email",
         "portfolio": "Portfolio",
+        "fala_trajetoria": "From aircraft maintenance to AI: it’s all here.",
+        "fala_projetos": "Start with the fake news detector: I built the model, the API and the extension.",
+        "titulo_trajetoria": "Education and experience",
     },
+}
+
+# cartelas de tecnologias: as mesmas do README, na mesma ordem
+GRUPOS = [
+    dict(chave="ia-dados", cor=LIME, larg=800, giro=-1.2, nome={"pt": "IA e dados", "en": "AI & data"},
+         techs={l: ["Python", "Pandas", "NumPy", "TensorFlow", "NLP", "SQL", "MySQL", "Streamlit", "Power BI", "Excel"]
+                for l in ("pt", "en")}),
+    dict(chave="web", cor=PINK, larg=740, giro=1.4, nome={"pt": "Web", "en": "Web"},
+         techs={"pt": ["JavaScript", "HTML", "CSS", "React", "Vite", "Node.js", "Express", "Flask", "APIs REST"],
+                "en": ["JavaScript", "HTML", "CSS", "React", "Vite", "Node.js", "Express", "Flask", "REST APIs"]}),
+    dict(chave="base", cor=SKY, larg=560, giro=-0.8, nome={"pt": "Base", "en": "Core"},
+         techs={l: ["C++", "Git", "GitHub", "Linux"] for l in ("pt", "en")}),
+]
+
+# paradas da trajetória: os mesmos textos e a mesma ordem da antiga tabela de formação e experiência
+TRAJETORIA = {
+    "pt": [("Universidade de Brasília", "Engenharia de Software"),
+           ("Residente em IA", "Residência em TIC 21 · Instituto Eldorado"),
+           ("Instrutora de programação web", "Programadores do Futuro (IFCV)"),
+           ("Estágio na ANEEL em IA", "ANEEL"),
+           ("Projeto de IA para acessibilidade", "UnB · DACES (Diretoria de Acessibilidade)"),
+           ("Estágio em Controle Técnico de Manutenção", "JF Aviation")],
+    "en": [("University of Brasília (UnB)", "Software Engineering"),
+           ("AI Resident", "TIC 21 Residency · Instituto Eldorado"),
+           ("Web Programming Instructor", "Programadores do Futuro (IFCV)"),
+           ("AI Intern at ANEEL", "Brazilian Electricity Regulatory Agency"),
+           ("AI for Accessibility Project", "UnB · DACES (Accessibility Office)"),
+           ("Technical Maintenance Control Intern", "JF Aviation")],
 }
 
 # nome, categoria, frase e tecnologias de cada projeto, nos dois idiomas
 PROJETOS = [
     dict(
-        arquivo="fake-news", faixa=VIO, letra=LIME, sombra=HOT, giro=2,
+        arquivo="fake-news", faixa=VIO, letra=LIME, sombra=HOT, giro=2, inclina=1.6,
         pt=("Detector de Fake News", "IA aplicada",
             "Extensão do Chrome que indica se o texto da notícia aberta lembra mais as falsas ou as verdadeiras do Fake.br Corpus.",
             ["Python", "scikit-learn", "FastAPI", "Extensão do Chrome", "pytest"]),
@@ -97,7 +131,7 @@ PROJETOS = [
             ["Python", "scikit-learn", "FastAPI", "Chrome Extension", "pytest"]),
     ),
     dict(
-        arquivo="resume-matcher", faixa=WHITE, letra=INK, sombra=HOT, giro=-2.5,
+        arquivo="resume-matcher", faixa=WHITE, letra=INK, sombra=HOT, giro=-2.5, inclina=-1.2,
         pt=("Resume Matcher AI", "IA aplicada",
             "Mede a compatibilidade entre um currículo e uma vaga com Bag of Words e similaridade de cosseno.",
             ["Python", "scikit-learn", "NLP"]),
@@ -106,7 +140,7 @@ PROJETOS = [
             ["Python", "scikit-learn", "NLP"]),
     ),
     dict(
-        arquivo="gatos-cachorros", faixa="#2D5D7B", letra=WHITE, sombra=SKY, giro=-1.5,
+        arquivo="gatos-cachorros", faixa="#2D5D7B", letra=WHITE, sombra=SKY, giro=-1.5, inclina=-1.8,
         pt=("Gatos vs. Cachorros", "Visão computacional",
             "CNN em TensorFlow que separa fotos de gatos e de cachorros.",
             ["Python", "TensorFlow", "CNN"]),
@@ -115,7 +149,7 @@ PROJETOS = [
             ["Python", "TensorFlow", "CNN"]),
     ),
     dict(
-        arquivo="chamados-ti", faixa="#7A1F3D", letra=WHITE, sombra=LIME, giro=1.5,
+        arquivo="chamados-ti", faixa="#7A1F3D", letra=WHITE, sombra=LIME, giro=1.5, inclina=1.1,
         pt=("Sistema de Chamados TI", "Full stack",
             "Front em React com Vite e API REST em Node.js com Express para abrir e listar chamados.",
             ["React", "Vite", "Node.js", "Express"]),
@@ -124,7 +158,7 @@ PROJETOS = [
             ["React", "Vite", "Node.js", "Express"]),
     ),
     dict(
-        arquivo="escolas", faixa=HOT, letra=INK, sombra=HOT, giro=-2,
+        arquivo="escolas", faixa=HOT, letra=INK, sombra=HOT, giro=-2, inclina=-0.9,
         pt=("Desempenho de Escolas", "Análise de dados",
             "Análise em Pandas com notas médias, evasão escolar e ranking das escolas.",
             ["Python", "Pandas"]),
@@ -133,7 +167,7 @@ PROJETOS = [
             ["Python", "Pandas"]),
     ),
     dict(
-        arquivo="titanic", faixa="#3E5BD8", letra=WHITE, sombra=VIO, giro=1,
+        arquivo="titanic", faixa="#3E5BD8", letra=WHITE, sombra=VIO, giro=1, inclina=1.9,
         pt=("Dashboard Titanic", "Dados",
             "Dashboard em Streamlit com filtros, gráficos e uma árvore de decisão que prevê a sobrevivência.",
             ["Python", "Streamlit", "scikit-learn"]),
@@ -214,6 +248,18 @@ class Fonte:
         self._desenhar(pen, texto, x, y, tam, ancora, espaco)
         return pen.bounds
 
+    def quebrar_igual(self, texto, tam, largura):
+        """Como quebrar, mas com as linhas do mesmo tamanho possível (sem palavra sozinha no fim)."""
+        n = len(self.quebrar(texto, tam, largura))
+        lo, hi = largura * .3, largura
+        for _ in range(30):
+            meio = (lo + hi) / 2
+            if len(self.quebrar(texto, tam, meio)) > n:
+                lo = meio
+            else:
+                hi = meio
+        return self.quebrar(texto, tam, hi)
+
     def quebrar(self, texto, tam, largura):
         linhas, atual = [], ""
         for palavra in texto.split():
@@ -279,8 +325,117 @@ def xadrez_def(id_, q):
     )
 
 
+# ---------------------------------------------------------------- adesivos tortos
+def caixa_girada(caixa, ang):
+    """Retângulo que contém a caixa girada em volta do próprio centro."""
+    x0, y0, x1, y1 = caixa
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    c, s = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    xs, ys = [], []
+    for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+        xs.append(cx + (x - cx) * c - (y - cy) * s)
+        ys.append(cy + (x - cx) * s + (y - cy) * c)
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def girado(conteudo, caixa, ang, margem=3):
+    """Gira o desenho em volta do centro da caixa. Devolve (grupo, largura, altura) já com a margem."""
+    cx, cy = (caixa[0] + caixa[2]) / 2, (caixa[1] + caixa[3]) / 2
+    x0, y0, x1, y1 = caixa_girada(caixa, ang)
+    w, h = math.ceil(x1 - x0 + 2 * margem), math.ceil(y1 - y0 + 2 * margem)
+    g = (f'<g transform="translate({num(margem - x0)} {num(margem - y0)}) rotate({num(ang)} {num(cx)} {num(cy)})">'
+         f'{conteudo}</g>')
+    return g, w, h
+
+
+def estrela_colada(x, y, largura, cor, traco=3):
+    """Estrela de 4 pontas recortada como adesivo: borda branca, contorno ink e sombra."""
+    k = largura / 100
+    e = f'd="{E4}" transform="scale({num(k)})" stroke-linejoin="round"'
+    return (f'<g transform="translate({num(x)} {num(y)})">'
+            f'<g transform="translate(3 4)"><path {e} fill="#000" stroke="#000" stroke-width="{num(10 / k)}" opacity=".28"/></g>'
+            f'<path {e} fill="#FFF" stroke="#FFF" stroke-width="{num(10 / k)}"/>'
+            f'<path {e} fill="{cor}" stroke="{INK}" stroke-width="{num(traco / k)}"/></g>')
+
+
+def asterisco_colado(x, y, r, cor):
+    """Bolinha com um asterisco, recortada como adesivo."""
+    tam = r * 2.6
+    x0, y0, x1, y1 = italico.caixa("*", 0, 0, tam)
+    ax, ay = x - (x0 + x1) / 2, y - (y0 + y1) / 2
+    return (f'<circle cx="{num(x + 3)}" cy="{num(y + 4)}" r="{num(r + 5)}" fill="#000" opacity=".28"/>'
+            f'<circle cx="{num(x)}" cy="{num(y)}" r="{num(r + 5)}" fill="#FFF"/>'
+            f'<circle cx="{num(x)}" cy="{num(y)}" r="{num(r)}" fill="{cor}" stroke="{INK}" stroke-width="2.4"/>'
+            f'<path d="{italico.caminho("*", ax, ay, tam)}" fill="{INK}"/>')
+
+
+PISCA = (".pisca{animation:pisca 3.4s ease-in-out infinite}@keyframes pisca{50%{transform:scale(.72)}}"
+         "@media (prefers-reduced-motion:reduce){.pisca{animation:none}}")
+
+
+def brilhinho(d, x, y, w, cor, atraso=0.0):
+    """Estrela que pisca devagar (some o efeito com movimento reduzido)."""
+    return (f'<g transform="translate({num(x)} {num(y)})"><g class="pisca" style="animation-delay:{num(atraso)}s">'
+            f'<path d="{d}" transform="scale({num(w / 100)})" fill="{cor}"/></g></g>')
+
+
+def amostrar_trajeto(ini, segs, passo):
+    """Pontos do trajeto a cada `passo` de comprimento: (x, y, nx, ny, d), com a normal à direita do sentido.
+
+    Devolve também o comprimento total e o comprimento acumulado no fim de cada segmento.
+    """
+    densos, ant, marcas = [ini], ini, []
+    for c1, c2, fim in segs:
+        for j in range(1, 401):
+            densos.append(bezier(ant, c1, c2, fim, j / 400))
+        ant = fim
+    acum = [0.0]
+    for a, b in zip(densos, densos[1:]):
+        acum.append(acum[-1] + math.dist(a, b))
+    marcas = [acum[400 * (k + 1)] for k in range(len(segs))]
+    total = acum[-1]
+
+    def em(d):
+        d = min(max(d, 0.0), total)
+        j = min(max(bisect.bisect_left(acum, d), 1), len(acum) - 1)
+        k = (d - acum[j - 1]) / ((acum[j] - acum[j - 1]) or 1)
+        (ax, ay), (bx_, by_) = densos[j - 1], densos[j]
+        return ax + (bx_ - ax) * k, ay + (by_ - ay) * k
+
+    n = max(2, round(total / passo))
+    pts = []
+    for i in range(n + 1):
+        d = total * i / n
+        x, y = em(d)
+        (x1, y1), (x2, y2) = em(d - .6), em(d + .6)
+        m = math.hypot(x2 - x1, y2 - y1) or 1
+        pts.append((x, y, -(y2 - y1) / m, (x2 - x1) / m, d))
+    return pts, total, marcas, em
+
+
+def faixas_afinando(pts, cabeca, w, cores, centro=0.0, frente=10, afina=40):
+    """As faixas do rastro, paradas, já afinando até a cauda em `cabeca` (distância no trajeto).
+
+    Cada faixa é um polígono: perto da cauda as faixas se juntam (escala .3) e o centro vai para `centro`,
+    que é onde fica a ponta da cauda em relação ao trajeto (na normal à direita do sentido).
+    """
+    usados = [p for p in pts if p[4] <= cabeca + frente]
+    out = ""
+    for i, c in enumerate(cores):
+        a, b = (i - 2.5) * w - .3, (i - 1.5) * w + .3
+        cima, baixo = [], []
+        for x, y, nx, ny, d in usados:
+            u = min(max((cabeca + frente - d) / (frente + afina), 0), 1)
+            m = u * u * (3 - 2 * u)
+            f, c0 = .3 + .7 * m, centro * (1 - m)
+            cima.append(f"{num(x + nx * (c0 + a * f))} {num(y + ny * (c0 + a * f))}")
+            baixo.append(f"{num(x + nx * (c0 + b * f))} {num(y + ny * (c0 + b * f))}")
+        out += f'<path d="M{"L".join(cima)}L{"L".join(reversed(baixo))}Z" fill="{c}"/>'
+    return out
+
+
 # ---------------------------------------------------------------- a Rafa
-CAUDA = "M-104 -22C-122 -28 -140 -30 -150 -22C-146 -14 -130 -10 -106 -12Z"
+CAUDA ="M-104 -22C-122 -28 -140 -30 -150 -22C-146 -14 -130 -10 -106 -12Z"
 CORPO = ("M112 8C126 -6 124 -44 96 -60C70 -78 8 -76 -32 -58C-70 -42 -100 -32 -124 -30L-130 -26"
          "C-130 -16 -118 -6 -100 0C-60 14 40 24 80 22C96 21 106 17 112 8Z")
 LEME = "M-92 -34L-120 -84C-122 -90 -110 -92 -106 -86L-66 -40Z"
@@ -800,20 +955,42 @@ def pilula_topo(lang, chave, texto):
 
 
 # ---------------------------------------------------------------- títulos das seções
-def rotulo(lang, chave, fundo, sombra):
-    texto = TEXTOS[lang][chave]
-    tam, at, h, pad, S, rx = 34, 21, 62, 26, 6, 18
+def rotulo_desenho(texto, fundo, sombra, enfeite=None, tam=34, asterisco=True):
+    """Adesivo de título com o canto de cima à esquerda em (0, 0). Devolve (desenho, caixa, largura, altura).
+
+    enfeite: (tipo, cor, canto), com tipo "estrela" ou "asterisco" e canto "sd", "se", "id" ou "ie"
+    (superior/inferior, direito/esquerdo). Ele fica colado saindo da borda.
+    """
+    k = tam / 34
+    at, h, pad, S, rx = 21 * k, 62 * k, 26 * k, 6 * k, 18 * k
     tw = italico.largura(texto, tam)
-    aw = italico.largura("*", at)
-    w = pad + tw + 2 + aw + pad - 4
-    base = 1 + h / 2 + italico.cap * tam / 2
-    corpo = (
-        f'<rect x="{S + 1}" y="{S + 1}" width="{num(w)}" height="{h}" rx="{rx}" fill="{sombra}"/>'
-        f'<rect x="1" y="1" width="{num(w)}" height="{h}" rx="{rx}" fill="{fundo}" stroke="{INK}" stroke-width="2.4"/>'
-        f'<path d="{italico.caminho(texto, 1 + pad, base, tam)}" fill="{INK}"/>'
-        f'<path d="{italico.caminho("*", 1 + pad + tw + 2, base - tam * .36, at)}" fill="{INK}"/>'
-    )
-    salvar(f"titulo-{chave}-{lang}.svg", svg(math.ceil(w + S + 2), h + S + 2, texto, corpo))
+    w = pad + tw + pad + ((2 + italico.largura("*", at) - 4) * k if asterisco else 0)
+    base = h / 2 + italico.cap * tam / 2
+    d = (f'<rect x="{num(S)}" y="{num(S)}" width="{num(w)}" height="{num(h)}" rx="{num(rx)}" fill="{sombra}"/>'
+         f'<rect width="{num(w)}" height="{num(h)}" rx="{num(rx)}" fill="{fundo}" stroke="{INK}" stroke-width="2.4"/>'
+         f'<path d="{italico.caminho(texto, pad, base, tam)}" fill="{INK}"/>')
+    if asterisco:
+        d += f'<path d="{italico.caminho("*", pad + tw + 2 * k, base - tam * .36, at)}" fill="{INK}"/>'
+    caixa = [-1.5, -1.5, w + S, h + S]
+    if enfeite:
+        tipo, cor, canto = enfeite
+        ex = w - 8 if canto[1] == "d" else 8
+        ey = 4 if canto[0] == "s" else h - 4
+        if tipo == "estrela":
+            d += estrela_colada(ex, ey, 46, cor)
+            r = .48 * 46 + 6
+        else:
+            d += asterisco_colado(ex, ey, 17, cor)
+            r = 17 + 6
+        caixa = [min(caixa[0], ex - r), min(caixa[1], ey - r), max(caixa[2], ex + r + 3), max(caixa[3], ey + r + 4)]
+    return d, caixa, w, h
+
+
+def rotulo(lang, chave, fundo, sombra, giro, enfeite=None):
+    texto = TEXTOS[lang][chave]
+    d, caixa, _, _ = rotulo_desenho(texto, fundo, sombra, enfeite)
+    g, w, h = girado(d, caixa, giro)
+    salvar(f"titulo-{chave}-{lang}.svg", svg(w, h, texto, g))
 
 
 def rotulo_sobre(lang):
@@ -832,12 +1009,13 @@ def rotulo_sobre(lang):
         f'<rect x="{S + 1}" y="{topo + S + 1}" width="{num(w)}" height="{num(h)}" rx="22" fill="{HOT}"/>'
         f'<rect x="1" y="{topo + 1}" width="{num(w)}" height="{num(h)}" rx="22" fill="{NAVY}" stroke="{INK}" stroke-width="2.4"/>'
         f'<path d="{pinyon.caminho(nome, tx, ty, tam)}" fill="{PINK}"/>'
-        f'<g transform="translate(26 {topo - 6}) rotate(-4)">'
+        f'<g transform="translate(26 {topo - 6}) rotate(5)">'
         f'<rect x="3" y="{-et_h / 2 + 3}" width="{num(et_w)}" height="{et_h}" rx="{et_h / 2}" fill="{INK}"/>'
         f'<rect y="{-et_h / 2}" width="{num(et_w)}" height="{et_h}" rx="{et_h / 2}" fill="{LIME}" stroke="{INK}" stroke-width="2"/>'
         f'<path d="{bold.caminho(etq, et_w / 2, bold.cap * et_tam / 2, et_tam, "middle")}" fill="{INK}"/></g>'
     )
-    salvar(f"titulo-sobre-{lang}.svg", svg(math.ceil(w + S + 2), math.ceil(topo + h + S + 2), f"{etq}: {nome}", corpo))
+    g, gw, gh = girado(corpo, (-2, -2, w + S + 2, topo + h + S + 2), -3)
+    salvar(f"titulo-sobre-{lang}.svg", svg(gw, gh, f"{etq}: {nome}", g))
 
 
 # ---------------------------------------------------------------- fitas do sumário de projetos
@@ -959,7 +1137,12 @@ def cartao(lang, p, H):
             x += w + gap
         py += ph + gap
     defs = f'<clipPath id="c"><rect x="2" y="2" width="{cw}" height="{ch}" rx="40"/></clipPath>'
-    salvar(f"projeto-{p['arquivo']}-{lang}.svg", svg(W, H, nome, "".join(partes), defs))
+    # cada cartão torto do seu jeito; os da coluna da direita descem um pouco, para a grade não ficar perfeita
+    mx, my, degrau = 12, 16, 30
+    desce = degrau if PROJETOS.index(p) % 2 else 0
+    corpo = (f'<g transform="translate({mx} {my + desce}) rotate({p["inclina"]} {W / 2} {H / 2})">'
+             f'{"".join(partes)}</g>')
+    salvar(f"projeto-{p['arquivo']}-{lang}.svg", svg(W + 2 * mx, H + 2 * my + degrau, nome, corpo, defs))
 
 
 # ---------------------------------------------------------------- contato
@@ -1024,6 +1207,413 @@ def botao(nome, texto, fundo, com_seta=True):
     salvar(nome, svg(math.ceil(w + S + 2), h + S + 2, texto, corpo))
 
 
+# ---------------------------------------------------------------- cartelas de tecnologias
+def pilula_adesivo(texto, cx, cy, ang, cor, tam=28, h=60, padx=24):
+    """Pílula recortada como adesivo de notebook: borda branca, contorno ink, um pouco torta."""
+    w = bold.largura(texto, tam) + 2 * padx
+    b = 6  # borda branca do recorte
+    return (
+        f'<g transform="translate({num(cx)} {num(cy)}) rotate({num(ang)})">'
+        f'<rect x="{num(-w / 2 - b + 3)}" y="{num(-h / 2 - b + 6)}" width="{num(w + 2 * b)}" height="{h + 2 * b}" '
+        f'rx="{num(h / 2 + b)}" fill="#000" opacity=".3"/>'
+        f'<rect x="{num(-w / 2 - b)}" y="{num(-h / 2 - b)}" width="{num(w + 2 * b)}" height="{h + 2 * b}" rx="{num(h / 2 + b)}" fill="#FFF"/>'
+        f'<rect x="{num(-w / 2)}" y="{-h / 2}" width="{num(w)}" height="{h}" rx="{h / 2}" fill="{cor}" stroke="{INK}" stroke-width="2.6"/>'
+        f'<path d="{bold.caminho(texto, 0, bold.cap * tam / 2, tam, "middle")}" fill="{INK}"/></g>'
+    ), w
+
+
+def cartela(lang, g):
+    nome, techs = g["nome"][lang], g["techs"][lang]
+    tam, ph, padx = 28, 60, 24
+    giros = [-5, 3, -2, 6, -4, 2, 5, -3, 1, -6]
+    # vão antes de cada pílula: negativo encosta na anterior, grande ganha uma estrelinha no meio
+    vaos = [10, -6, 46, 14, -2, 42, 8, -4, 40, 12]
+    larg = g["larg"]
+    # linhas de tamanho parecido: quantas forem precisas, e cada uma vai até perto da média
+    larguras = [bold.largura(tec, tam) + 2 * padx for tec in techs]
+    soma = sum(larguras) + 14 * (len(techs) - 1)
+    alvo = soma / math.ceil(soma / larg)
+    filas, fila, x = [], [], 0.0
+    for i, tec in enumerate(techs):
+        w = larguras[i]
+        vao = vaos[i % len(vaos)] if fila else 0
+        if fila and (x + vao + w / 2 > alvo or x + vao + w > larg):
+            filas.append((fila, x))
+            fila, x, vao = [], 0.0, 0
+        fila.append((tec, w, x + vao, vao, i))
+        x += vao + w
+    filas.append((fila, x))
+
+    pad, topo = 50, 34  # topo: a etiqueta do grupo sai pela borda de cima
+    passo = ph + 30
+    pw = larg + 2 * pad
+    ph_painel = len(filas) * passo - 30 + 2 * pad + 6
+    desl, salto = [-16, 20, -6, 12], [0, 6, -4, 4]
+    outras = [c for c in (CREAM, HOT, LIME, SKY, PINK) if c != g["cor"]]
+    adesivos, estrelas, ne = "", "", 0
+    for r, (fila, fw) in enumerate(filas):
+        x0 = pad + (larg - fw) / 2 + desl[r % 4]
+        cy = topo + pad + 3 + r * passo + ph / 2 + salto[r % 4]
+        for tec, w, xp, vao, i in fila:
+            d, _ = pilula_adesivo(tec, x0 + xp + w / 2, cy, giros[i % len(giros)], g["cor"], tam, ph, padx)
+            adesivos += d
+            if vao >= 36:
+                estrelas += brilhinho(E4, x0 + xp - vao / 2, cy + (8 if ne % 2 else -10), 26, outras[ne % len(outras)], -ne * .7)
+                ne += 1
+    # uma estrela solta em cada canto vazio do painel
+    estrelas += brilhinho(E4, pw - 30, topo + 28, 22, outras[ne % len(outras)], -1.1)
+    estrelas += brilhinho(E4, 28, topo + ph_painel - 26, 18, outras[(ne + 1) % len(outras)], -2.3)
+
+    et_d, _, ew, eh = rotulo_desenho(nome, CREAM, g["cor"], tam=27, asterisco=False)
+    etiqueta = f'<g transform="translate(34 {num(topo - eh / 2)}) rotate(-4 {num(ew / 2)} {num(eh / 2)})">{et_d}</g>'
+    corpo = (
+        f'<rect x="12" y="{topo + 12}" width="{pw}" height="{ph_painel}" rx="38" fill="{VIO}"/>'
+        f'<rect y="{topo}" width="{pw}" height="{ph_painel}" rx="38" fill="{NAVY}" stroke="{INK}" stroke-width="3"/>'
+        f'<path d="M{num(pw * .58)} {topo}H{num(pw * .74)}L{num(pw * .52)} {topo + ph_painel}H{num(pw * .36)}Z" '
+        f'fill="#FFF" opacity=".05" clip-path="url(#tampa)"/>'
+        + estrelas + adesivos + etiqueta
+    )
+    defs = f'<clipPath id="tampa"><rect y="{topo}" width="{pw}" height="{ph_painel}" rx="38"/></clipPath>'
+    caixa = (-2, 0, pw + 14, topo + ph_painel + 14)
+    gr, w, h = girado(corpo, caixa, g["giro"])
+    titulo = f"{nome}: {', '.join(techs)}"
+    salvar(f"tecnologias-{g['chave']}-{lang}.svg", svg(w, h, titulo, gr, defs, PISCA))
+
+
+# ---------------------------------------------------------------- a Rafa em outras poses
+def rafa_no_ponto(x, y, ang, s, para_esquerda=False, anim=None):
+    """A Rafa com a ponta da cauda em (x, y), voando no ângulo `ang` (graus, no sentido do voo)."""
+    if para_esquerda:
+        return (f'<g transform="translate({num(x)} {num(y)}) rotate({num(ang - 180)}) scale({s}) translate(-150 18)">'
+                f'{baleia("b", anim, espelhada=True)}</g>')
+    return (f'<g transform="translate({num(x)} {num(y)}) rotate({num(ang)}) scale({s}) translate(150 18)">'
+            f'{baleia("b", anim)}</g>')
+
+
+def cara_feliz(anim=None):
+    """Olhos fechados de alegria e boca aberta, fixos."""
+    a = dict(anim or {})
+    for parte, valor in (("olho", 0), ("boca", 0), ("feliz", 1), ("riso", 1), ("boch", 1)):
+        a[parte] = f'<set attributeName="opacity" to="{valor}"/>'
+    return a
+
+
+def balao_grande(texto, x, y, larg_max, tam, lado, alvo_y):
+    """Balão de fala de várias linhas, com o canto de cima à esquerda em (x, y).
+
+    A ponta sai pelo `lado` ("esq" ou "dir") na altura `alvo_y`. Devolve (desenho, largura, altura).
+    """
+    linhas = semi.quebrar_igual(texto, tam, larg_max)
+    lh, px, py = tam * 1.3, tam * .8, tam * .62
+    w = max(semi.largura(ln, tam) for ln in linhas) + 2 * px
+    h = 2 * py + semi.cap * tam + (len(linhas) - 1) * lh + tam * .12
+    yp = min(max(alvo_y, y + 22), y + h - 30)
+    if lado == "dir":
+        ponta = f'M{num(x + w - 2)} {num(yp - 13)}l26 10-26 10z'
+        tapa = f'<rect x="{num(x + w - 6)}" y="{num(yp - 11)}" width="6" height="20" fill="{CREAM}"/>'
+    else:
+        ponta = f'M{num(x + 2)} {num(yp - 13)}l-26 10 26 10z'
+        tapa = f'<rect x="{num(x)}" y="{num(yp - 11)}" width="6" height="20" fill="{CREAM}"/>'
+    d = (f'<rect x="{num(x + 6)}" y="{num(y + 6)}" width="{num(w)}" height="{num(h)}" rx="24" fill="{INK}"/>'
+         f'<path d="{ponta}" transform="translate(5 5)" fill="{INK}"/>'
+         f'<rect x="{num(x)}" y="{num(y)}" width="{num(w)}" height="{num(h)}" rx="24" fill="{CREAM}" stroke="{INK}" stroke-width="2.6"/>'
+         f'<path d="{ponta}" fill="{CREAM}" stroke="{INK}" stroke-width="2.6" stroke-linejoin="round"/>{tapa}')
+    base = y + py + semi.cap * tam
+    for ln in linhas:
+        d += f'<path d="{semi.caminho(ln, x + w / 2, base, tam, "middle")}" fill="{INK}"/>'
+        base += lh
+    return d, w, h
+
+
+VIVA_PARADA = "#parada{display:none}@media (prefers-reduced-motion:reduce){#viva{display:none}#parada{display:inline}}"
+
+
+def divisor_rafa(lang, qual):
+    """Divisor com o rastro colorido ondulando até a Rafa, que fala num balão."""
+    W, H, s, wf = 1280, 300, .62, 5.6
+    cores = [LIME, SKY, HOT, PINK, VIO]
+    if qual == "trajetoria":
+        ini = (-40, 246)
+        segs = [((110, 282), (210, 249), (290, 222)), ((330, 210), (370, 198), (420, 190))]
+        esquerda, texto, lado = False, TEXTOS[lang]["fala_trajetoria"], "esq"
+    else:
+        ini = (1330, 36)
+        segs = [((1270, 26), (1200, 106), (1140, 118)), ((1110, 124), (1090, 128), (1062, 136))]
+        esquerda, texto, lado = True, TEXTOS[lang]["fala_projetos"], "dir"
+        cores = cores[::-1]  # voando para a esquerda, o lima continua em cima
+    pts, total, _, em = amostrar_trajeto(ini, segs, 6.0)
+    cabeca = total - 34
+    (x0, y0), (x1, y1) = em(cabeca - 1), em(cabeca + 1)
+    ang = math.degrees(math.atan2(y1 - y0, x1 - x0))
+    cx, cy = em(cabeca)
+    centro = 4 * s if esquerda else -4 * s
+    rastro = faixas_afinando(pts, cabeca, wf, cores, centro)
+    # o balão fica na frente do bico
+    frente_x = cx + math.cos(math.radians(ang)) * 300 * s
+    tam = 40
+    if esquerda:
+        larg_max = frente_x - 70 - 2 * tam * .8
+        bal, bw, bh = balao_grande(texto, 0, 0, larg_max, tam, lado, 0)
+        bx, by = frente_x - 60 - bw, 34
+        bal, bw, bh = balao_grande(texto, bx, by, larg_max, tam, lado, cy + 40)
+    else:
+        bx, by = frente_x + 40, 40
+        bal, bw, bh = balao_grande(texto, bx, by, W - 40 - bx - 2 * tam * .8, tam, lado, cy - 26)
+    vida = anim_vida()
+    if not esquerda:
+        vida = cara_feliz(vida)
+    flutua = repetir("", ["0 0", "0 -5", "0 0", "0 5", "0 0"], 2.6, "translate", SENO)
+    rafa = (
+        f'<g id="viva"><g>{flutua}{rafa_no_ponto(cx, cy, ang, s, esquerda, vida)}</g></g>'
+        f'<g id="parada">{rafa_no_ponto(cx, cy, ang, s, esquerda, None if esquerda else cara_feliz())}</g>'
+    )
+    if esquerda:
+        estrelas = brilhinho(E4, 1210, 236, 30, HOT, -.6) + brilhinho(E8, 1130, 268, 20, LILAS, -1.8)
+    else:
+        estrelas = brilhinho(E4, 70, 70, 30, HOT, -.6) + brilhinho(E8, 170, 40, 22, LILAS, -1.8)
+    corpo = estrelas + rastro + rafa + bal
+    salvar(f"divisor-rafa-{qual}-{lang}.svg", svg(W, H, texto.replace("’", "'"), corpo, defs_baleia("b"), VIVA_PARADA + PISCA))
+
+
+def divisor_onda(n, amp, lam, fase, estrelas):
+    W, H, wf = 1280, 100, 6
+    cores = [LIME, SKY, HOT, PINK, VIO]
+    pts = [(x, H / 2 + amp * math.sin(2 * math.pi * x / lam + fase)) for x in range(-24, W + 25, 8)]
+    defs = f'<path id="o" d="M{"L".join(f"{x} {num(y)}" for x, y in pts)}" fill="none"/>'
+    faixas = "".join(f'<use href="#o" y="{num((i - 2) * wf)}" stroke="{c}" stroke-width="{num(wf + .6)}"/>'
+                     for i, c in enumerate(cores))
+    brilhos = "".join(brilhinho(d, x, y, w, c, -i * .9) for i, (d, x, y, w, c) in enumerate(estrelas))
+    salvar(f"divisor-onda-{n}.svg", svg(W, H, "Onda com as cinco cores do rastro da Rafa", faixas + brilhos, defs, PISCA))
+
+
+# ---------------------------------------------------------------- trajetória (formação e experiência)
+def trajetoria(lang):
+    t = TEXTOS[lang]
+    itens = TRAJETORIA[lang]
+    W = 1040
+    px0, px1 = 14, W - 26              # o painel; a sombra ocupa os 12 restantes
+    meio = (px0 + px1) / 2
+    lw, padl, tam_t, tam_o, lh_t, lh_o = 380, 24, 33, 27, 41, 34
+    sombras = [LIME, HOT, SKY, PINK, LIME, SKY]
+
+    def etiqueta(tit, org, sombra):
+        lt = extra.quebrar(tit, tam_t, lw - 2 * padl)
+        lo = medio.quebrar(org, tam_o, lw - 2 * padl)
+        w = max([extra.largura(ln, tam_t) for ln in lt] + [medio.largura(ln, tam_o) for ln in lo]) + 2 * padl
+        y, d = padl + extra.cap * tam_t, ""
+        for j, ln in enumerate(lt):
+            y += lh_t if j else 0
+            d += f'<path d="{extra.caminho(ln, padl, y, tam_t)}" fill="{INK}"/>'
+        for j, ln in enumerate(lo):
+            y += lh_o + (6 if j == 0 else 0)
+            d += f'<path d="{medio.caminho(ln, padl, y, tam_o)}" fill="{TEXTO_CARTAO}"/>'
+        h = y + padl + 4
+        fundo = (f'<rect x="7" y="7" width="{num(w)}" height="{num(h)}" rx="22" fill="{sombra}"/>'
+                 f'<rect width="{num(w)}" height="{num(h)}" rx="22" fill="{CREAM}" stroke="{INK}" stroke-width="2.4"/>')
+        return fundo + d, w, h
+
+    etiquetas = [etiqueta(tit, org, sombras[i]) for i, (tit, org) in enumerate(itens)]
+    desce = 48                         # do trajeto até o topo da etiqueta
+    topo = 48                          # borda de cima do painel; os adesivos de título ficam metade para fora
+    y1 = topo + 112
+    passo = math.ceil(desce + max(h for _, _, h in etiquetas) + 58)
+    R = passo / 2
+    k = .5523 * R
+    xl, xr = px0 + 50 + R, px1 - 50 - R  # onde começam as curvas (com folga para a barbatana)
+    folga = math.sqrt(R * R - (R - desce) ** 2)  # quanto a curva entra na altura do topo da etiqueta
+    wmax = max(w for _, w, _ in etiquetas)
+    dmin, dmax = wmax / 2 + 14, meio - (xl - folga) - wmax / 2 - 16  # o canto da etiqueta é arredondado
+    assert dmin <= dmax, (dmin, dmax)
+    D = (dmin + dmax) / 2
+    xa, xb = meio - D, meio + D
+    y2, y3 = y1 + passo, y1 + 2 * passo
+    onda = 22
+
+    def reta(p, q):
+        return ((p[0] + (q[0] - p[0]) / 3, p[1]), (p[0] + 2 * (q[0] - p[0]) / 3, q[1]), q)
+
+    ini = (-80, y1 + 14)
+    segs = [
+        ((40, y1 + 14), (xa - 120, y1), (xa, y1)),                                           # 0 entra até a parada 1
+        ((xa + 90, y1), (meio - 90, y1 - onda), (meio, y1 - onda)),
+        ((meio + 90, y1 - onda), (xb - 90, y1), (xb, y1)),                                   # 2 parada 2
+        reta((xb, y1), (xr, y1)),
+        ((xr + k, y1), (xr + R, y1 + R - k), (xr + R, y1 + R)),                              # 4 meio da curva
+        ((xr + R, y1 + R + k), (xr + k, y2), (xr, y2)),
+        reta((xr, y2), (xb, y2)),                                                            # 6 parada 3
+        ((xb - 90, y2), (meio + 90, y2 - onda), (meio, y2 - onda)),
+        ((meio - 90, y2 - onda), (xa + 90, y2), (xa, y2)),                                   # 8 parada 4
+        reta((xa, y2), (xl, y2)),
+        ((xl - k, y2), (xl - R, y2 + R - k), (xl - R, y2 + R)),                              # 10 meio da curva
+        ((xl - R, y2 + R + k), (xl - k, y3), (xl, y3)),
+        reta((xl, y3), (xa, y3)),                                                            # 12 parada 5
+        ((xa + 90, y3), (meio - 90, y3 - onda), (meio, y3 - onda)),
+        ((meio + 90, y3 - onda), (xb - 90, y3), (xb, y3)),                                   # 14 parada 6
+        ((xb + 120, y3), (W - 60, y3 - 12), (W + 90, y3 - 12)),                              # 15 sai
+    ]
+    caminho, _ = trajeto(ini, segs)
+    pts, total, marcas, em = amostrar_trajeto(ini, segs, 9.0)
+    pinos =[marcas[j] for j in (0, 2, 6, 8, 12, 14)]
+    pinos_xy = [(xa, y1), (xb, y1), (xb, y2), (xa, y2), (xa, y3), (xb, y3)]
+    ys_linha = [y1, y1, y2, y2, y3, y3]
+    viradas = [marcas[4], marcas[10]]
+    H = math.ceil(y3 + desce + max(h for _, _, h in etiquetas[4:]) + 44 + 12)
+
+    # ---- quando a Rafa está onde: chega em cada parada, espera e segue
+    s, alem, T = .5, 36, 16.0
+    marcos, tt = [(0.0, 0.0)], 0.0
+    for p, dur in zip(pinos, (1.3, 1.1, 1.7, 1.1, 1.7, 1.1)):
+        tt += dur
+        marcos.append((tt, p + alem))
+        tt += .9
+        marcos.append((tt, p + alem))
+    tt += 1.0
+    marcos.append((tt, total))
+    fim_voo = tt
+
+    def dist(x):
+        for (ta, da), (tb, db) in zip(marcos, marcos[1:]):
+            if x <= tb:
+                u = (x - ta) / (tb - ta)
+                return da + (db - da) * u * u * (3 - 2 * u)
+        return total
+
+    n = 400
+    tempos = [T * j / n for j in range(n + 1)]
+    ds = [dist(x) for x in tempos]
+    kt = ";".join(f"{j / n:.4f}".rstrip("0").rstrip(".") or "0" for j in range(n + 1))
+    kp = ";".join(f"{d / total:.5f}" for d in ds)
+    rep = f'dur="{T}s" repeatCount="indefinite"'
+    mov = f'<animateMotion path="{caminho}" keyPoints="{kp}" keyTimes="{kt}" calcMode="linear" {rep}'
+
+    # ---- o rastro: cinco faixas paralelas ao trajeto (deslocadas na normal), que terminam no bico
+    wf, BA, BS = 3.6, 24, 6
+    junta = BA + BS / 2
+    cores = [LIME, SKY, HOT, PINK, VIO]
+    defs_faixas, faixas = "", []
+    for i, c in enumerate(cores):
+        off = (i - 2) * wf
+        xy = [(x + nx * off, y + ny * off) for x, y, nx, ny, _ in pts]
+        L = [0.0]
+        for a, b in zip(xy, xy[1:]):
+            L.append(L[-1] + math.dist(a, b))
+        defs_faixas += (f'<polyline id="f{i}" points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in xy)}" '
+                        f'fill="none" stroke-linejoin="round"/>')
+        faixas.append((c, L))
+
+    def comp(L, d):
+        if d <= 0:
+            return 0.0
+        f = min(d / total, 1) * (len(L) - 1)
+        j = min(int(f), len(L) - 2)
+        return L[j] + (L[j + 1] - L[j]) * (f - j)
+
+    def faixa(i, d_cauda=None):
+        c, L = faixas[i]
+        attrs = f'href="#f{i}" stroke="{c}" stroke-width="{num(wf + .5)}" stroke-dasharray="{num(L[-1])} 99999"'
+        if d_cauda is not None:
+            return f'<use {attrs} stroke-dashoffset="{num(L[-1] - comp(L, d_cauda - junta))}"/>'
+        vals = ";".join(num(L[-1] - comp(L, d - junta)) for d in ds)
+        return f'<use {attrs} stroke-dashoffset="{num(L[-1])}"><animate attributeName="stroke-dashoffset" values="{vals}" {rep}/></use>'
+
+    def corda(d):
+        (ax, ay), (bx_, by_) = em(d), em(d - junta)
+        return math.degrees(math.atan2(ay - by_, ax - bx_))
+
+    angs = [corda(d) for d in ds]
+    for j in range(1, len(angs)):  # sem saltos de 360
+        while angs[j] - angs[j - 1] > 180:
+            angs[j] -= 360
+        while angs[j] - angs[j - 1] < -180:
+            angs[j] += 360
+
+    def bico_forma():
+        frente = 8
+        xs = [frente - q * 2 for q in range((frente + BA) // 2 + 1)] + [-(BA + BS)]
+        out = ""
+        for i, c in enumerate(cores):
+            a, b = (i - 2.5) * wf - .25, (i - 1.5) * wf + .25
+            cima, baixo = [], []
+            for x in xs:
+                u = min(max((frente - x) / (frente + BA), 0), 1)
+                f = .3 + .7 * u * u * (3 - 2 * u)
+                cima.append(f"{num(x)} {num(a * f)}")
+                baixo.append(f"{num(x)} {num(b * f)}")
+            out += f'<path d="M{"L".join(cima)}L{"L".join(reversed(baixo))}Z" fill="{c}"/>'
+        return out
+
+    bico = f'<g id="bico">{bico_forma()}</g>'
+    gira = ";".join(f"{a:.2f}" for a in angs)
+    bico_vivo = (f'<g>{mov}/><g><animateTransform attributeName="transform" type="rotate" values="{gira}" '
+                 f'keyTimes="{kt}" {rep}/><use href="#bico"/></g></g>')
+    some = (  # o rastro some depois que ela sai, e o laço recomeça limpof'<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;{(fim_voo + .3) / T:.4f};'
+            f'{(fim_voo + 1.0) / T:.4f};1" {rep}/>')
+    rastro_vivo = f'<g>{some}{"".join(faixa(i) for i in range(5))}{bico_vivo}</g>'
+
+    # ---- a Rafa: uma cópia voando para a direita e outra (espelhada, de pé) para a esquerda
+    def momento(d_alvo):
+        for x, d in zip(tempos, ds):
+            if d >= d_alvo:
+                return x
+        return T
+
+    tv1, tv2 = momento(viradas[0]), momento(viradas[1])
+    vida = anim_vida()
+    troca = lambda a, b: (f'<animate attributeName="opacity" values="{a};{b};{a}" keyTimes="0;{tv1 / T:.4f};'
+                          f'{tv2 / T:.4f}" calcMode="discrete" {rep}/>')
+    rafa_viva = (
+        f'<g>{mov} rotate="auto"/>'
+        f'<g>{troca(1, 0)}<g transform="scale({s}) translate(150 18)">{baleia("b", vida)}</g></g>'
+        f'<g opacity="0">{troca(0, 1)}<g transform="scale({s}) translate(150 -18) rotate(180)">'
+        f'{baleia("b", vida, espelhada=True)}</g></g></g>'
+    )
+    # parada: ela espera na última parada, com o rastro inteiro atrás
+    d_fim = pinos[-1] + alem
+    (ax, ay), (bx_, by_) = em(d_fim - .5), em(d_fim + .5)
+    fx, fy = em(d_fim)
+    rastro_parado = (
+        "".join(faixa(i, d_fim) for i in range(5))
+        + f'<g transform="translate({num(fx)} {num(fy)}) rotate({num(corda(d_fim))})"><use href="#bico"/></g>'
+    )
+    rafa_parada = (f'<g transform="translate({num(fx)} {num(fy)}) rotate({num(math.degrees(math.atan2(by_ - ay, bx_ - ax)))})">'
+                   f'<g transform="scale({s}) translate(150 18)">{baleia("b")}</g></g>')
+
+    # ---- painel, caminho pontilhado, paradas e etiquetas
+    hp = H - 12 - topo
+    painel = (f'<rect x="{px0 + 12}" y="{topo + 12}" width="{px1 - px0}" height="{hp}" rx="40" fill="{VIO}"/>'
+              f'<rect x="{px0}" y="{topo}" width="{px1 - px0}" height="{hp}" rx="40" fill="#120E2A" stroke="{INK}" stroke-width="3"/>')
+    pontilhado = (f'<path d="{caminho}" fill="none" stroke="{CREAM}" stroke-width="5" stroke-linecap="round" '
+                  f'stroke-dasharray="0 15" opacity=".5"/>')
+    pinos_d = "".join(estrela_colada(x, y, 34, sombras[i]) for i, (x, y) in enumerate(pinos_xy))
+    giros = [-1.5, 1.2, -1, 1.8, -1.6, 1]
+    etq = ""
+    for i, ((d, w, h), (x, _)) in enumerate(zip(etiquetas, pinos_xy)):
+        ex, ey = x - w / 2, ys_linha[i] + desce
+        etq += f'<g transform="translate({num(ex)} {num(ey)}) rotate({giros[i]} {num(w / 2)} {num(h / 2)})">{d}</g>'
+    brilhos = (brilhinho(E4, px0 + 40, y1 + 150, 24, PINK, -.4) + brilhinho(E8, px1 - 34, y2 + 150, 22, LILAS, -1.4)
+               + brilhinho(E4, meio, H - 40, 18, LIME, -2.2) + brilhinho(E4, px1 - 60, topo + 40, 16, CREAM, -.9))
+    # adesivos de título, metade para fora da borda de cima
+    adesivos = ""
+    for chave, fundo, sombra, enf, giro, x in (("formacao", LIME, HOT, ("estrela", PINK, "se"), -2.5, xa - 70),
+                                                ("experiencia", SKY, VIO, ("asterisco", HOT, "id"), 3.5, xb - 40)):
+        d, caixa, w, h = rotulo_desenho(t[chave], fundo, sombra, enf)
+        adesivos += (f'<g transform="translate({num(x - w / 2)} {num(topo - h / 2)}) rotate({giro} {num(w / 2)} {num(h / 2)})">'
+                     f'{d}</g>')
+
+    defs = (f'<clipPath id="dentro"><rect x="{px0}" y="{topo}" width="{px1 - px0}" height="{hp}" rx="40"/></clipPath>'
+            + defs_faixas + bico + defs_baleia("b"))
+    corpo = (
+        painel
+        + f'<g clip-path="url(#dentro)">{brilhos}{pontilhado}'
+          f'<g class="viva">{rastro_vivo}</g><g class="parada">{rastro_parado}</g>'
+          f'{pinos_d}{etq}<g class="viva">{rafa_viva}</g><g class="parada">{rafa_parada}</g></g>'
+        + adesivos
+    )
+    estilo = (".parada{display:none}@media (prefers-reduced-motion:reduce){.viva{display:none}.parada{display:inline}}"
+              + PISCA)
+    salvar(f"trajetoria-{lang}.svg", svg(W, H, t["titulo_trajetoria"], corpo, defs, estilo))
+
+
 # ---------------------------------------------------------------- tudo
 if __name__ == "__main__":
     for lang in ("pt", "en"):
@@ -1032,9 +1622,12 @@ if __name__ == "__main__":
         for chave, texto in t["pilulas"]:
             pilula_topo(lang, chave, texto)
         rotulo_sobre(lang)
-        rotulo(lang, "tecnologias", PINK, VIO)
-        rotulo(lang, "formacao", CREAM, HOT)
-        rotulo(lang, "experiencia", CREAM, VIO)
+        rotulo(lang, "tecnologias", PINK, VIO, 2.5, ("estrela", LIME, "id"))
+        for g in GRUPOS:
+            cartela(lang, g)
+        trajetoria(lang)  # os adesivos de Formação e Experiência ficam dentro dela
+        divisor_rafa(lang, "trajetoria")
+        divisor_rafa(lang, "projetos")
         fitas(lang)
         contato(lang)
         botao(f"botao-email-{lang}.svg", t["email"], HOT, com_seta=False)
@@ -1052,3 +1645,5 @@ if __name__ == "__main__":
     botao("botao-linkedin.svg", "LinkedIn", WHITE)
     baleia_sozinha()
     divisor()
+    divisor_onda(1, 14, 720, 0.0, [(E4, 140, 18, 22, PINK), (E8, 760, 84, 20, LIME), (E4, 1150, 16, 18, SKY)])
+    divisor_onda(2, 18, 900, math.pi, [(E8, 330, 16, 22, HOT), (E4, 980, 86, 20, SKY), (E4, 60, 84, 16, LIME)])

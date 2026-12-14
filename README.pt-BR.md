@@ -1,6 +1,6 @@
 <div lang="pt-BR">
 
-<a href="https://rafaellaborges137-lang.github.io"><img src="assets/header-pt.svg" width="100%" alt="Banner animado do portfólio. Num céu noturno que vai do azul-escuro ao roxo, o nome RAFAELLA BORGES aparece em letras grandes verde-limão com sombra rosa, com o subtítulo Engenharia de Software · IA aplicada. Fitas diagonais cruzam os cantos, um selo azul com IA · DADOS · WEB gira em volta de uma estrela rosa e há estrelas soltas. A Rafa, uma baleia azul em forma de avião, entra voando com um rastro colorido, diz oi!, splash! e uhuul! e sai pela direita. Abre o portfólio."></a>
+<a href="https://rafaellaborges137-lang.github.io"><img src="assets/header-pt.svg" width="100%" alt="Banner animado do portfólio. Num céu noturno que vai do azul-escuro ao roxo, o nome RAFAELLA BORGES aparece em letras grandes verde-limão com sombra rosa, com o subtítulo Engenharia de Software · IA aplicada. Fitas diagonais cruzam os cantos, um selo azul com IA · DADOS · WEB gira em volta de uma estrela rosa e há estrelas soltas. A Rafa, uma baleia azul em forma de avião, entra voando com um rastro colorido que sai da cauda, diz oi!, splash! e uhuul! e sai pela direita. Abre o portfólio."></a>
 
 <p align="center">
   <a href="README.md"><img src="assets/idioma-en.svg" alt="English (ler em inglês)"></a>
@@ -13,59 +13,35 @@
   <img src="assets/pilula-web-pt.svg" alt="Desenvolvimento web">
 </p>
 
-<h3><img src="assets/titulo-sobre-pt.svg" alt="Sobre mim: Rafaella Borges"></h3>
+<img src="assets/divisor-onda-1.svg" width="100%" alt="Onda com as cinco cores do rastro da Rafa: verde-limão, azul-claro, rosa-choque, rosa e violeta, com estrelinhas em volta">
 
-Meu caminho na Engenharia de Software é a <mark><b>IA aplicada</b></mark>: levar um problema da pergunta de negócio até o protótipo, o que passa por definir o objetivo, preparar os dados, treinar e avaliar os modelos e apresentar o resultado. Fiz isso em equipe na Residência em TIC 21, do Instituto Eldorado, com Machine Learning, NLP e IA generativa, e na UnB participei de um projeto do DACES que buscava usar IA para tornar materiais de exatas acessíveis a estudantes com deficiência visual.
+<h3><img src="assets/titulo-sobre-pt.svg" alt="Adesivo inclinado: Sobre mim, Rafaella Borges"></h3>
 
-Também dou aula de <mark><b>programação web</b></mark> no Programadores do Futuro, onde a meta da turma é cada aluna sair com o próprio site. Gosto de aplicar IA onde há dados ou textos que precisam virar decisão, de serviços públicos à educação e à acessibilidade.
+Oi! Eu sou a Rafaella ✦
 
-<h3><img src="assets/titulo-tecnologias-pt.svg" alt="Tecnologias"></h3>
+Na Engenharia de Software, o que me pega é a <mark><b>IA aplicada</b></mark>: pegar uma pergunta de verdade e levar até um protótipo que funciona.
 
-<p><b><i>IA e dados</i></b><br>
-<img src="https://img.shields.io/badge/Python-D4EC80?style=for-the-badge&logo=python&logoColor=1B1740" alt="Python">
-<img src="https://img.shields.io/badge/Pandas-D4EC80?style=for-the-badge&logo=pandas&logoColor=1B1740" alt="Pandas">
-<img src="https://img.shields.io/badge/NumPy-D4EC80?style=for-the-badge&logo=numpy&logoColor=1B1740" alt="NumPy">
-<img src="https://img.shields.io/badge/TensorFlow-D4EC80?style=for-the-badge&logo=tensorflow&logoColor=1B1740" alt="TensorFlow">
-<img src="https://img.shields.io/badge/NLP-D4EC80?style=for-the-badge" alt="NLP">
-<img src="https://img.shields.io/badge/SQL-D4EC80?style=for-the-badge" alt="SQL">
-<img src="https://img.shields.io/badge/MySQL-D4EC80?style=for-the-badge&logo=mysql&logoColor=1B1740" alt="MySQL">
-<img src="https://img.shields.io/badge/Streamlit-D4EC80?style=for-the-badge&logo=streamlit&logoColor=1B1740" alt="Streamlit">
-<img src="https://img.shields.io/badge/Power_BI-D4EC80?style=for-the-badge" alt="Power BI">
-<img src="https://img.shields.io/badge/Excel-D4EC80?style=for-the-badge" alt="Excel"></p>
+Na Residência em TIC 21, do Instituto Eldorado, fiz esse caminho inteiro em equipe: definir o objetivo, preparar os dados, treinar e avaliar modelos de Machine Learning, NLP e IA generativa e apresentar o resultado. Na UnB, participei de um projeto do DACES que buscava usar IA para deixar materiais de exatas acessíveis a estudantes com deficiência visual.
 
-<p><b><i>Web</i></b><br>
-<img src="https://img.shields.io/badge/JavaScript-F5B8DC?style=for-the-badge&logo=javascript&logoColor=1B1740" alt="JavaScript">
-<img src="https://img.shields.io/badge/HTML-F5B8DC?style=for-the-badge&logo=html5&logoColor=1B1740" alt="HTML">
-<img src="https://img.shields.io/badge/CSS-F5B8DC?style=for-the-badge&logo=css&logoColor=1B1740" alt="CSS">
-<img src="https://img.shields.io/badge/React-F5B8DC?style=for-the-badge&logo=react&logoColor=1B1740" alt="React">
-<img src="https://img.shields.io/badge/Vite-F5B8DC?style=for-the-badge&logo=vite&logoColor=1B1740" alt="Vite">
-<img src="https://img.shields.io/badge/Node.js-F5B8DC?style=for-the-badge&logo=nodedotjs&logoColor=1B1740" alt="Node.js">
-<img src="https://img.shields.io/badge/Express-F5B8DC?style=for-the-badge&logo=express&logoColor=1B1740" alt="Express">
-<img src="https://img.shields.io/badge/Flask-F5B8DC?style=for-the-badge&logo=flask&logoColor=1B1740" alt="Flask">
-<img src="https://img.shields.io/badge/APIs_REST-F5B8DC?style=for-the-badge" alt="APIs REST"></p>
+Também dou aula de <mark><b>programação web</b></mark> no Programadores do Futuro, e a meta da turma é cada aluna sair com o próprio site.
 
-<p><b><i>Base</i></b><br>
-<img src="https://img.shields.io/badge/C%2B%2B-A9C2E8?style=for-the-badge&logo=cplusplus&logoColor=1B1740" alt="C++">
-<img src="https://img.shields.io/badge/Git-A9C2E8?style=for-the-badge&logo=git&logoColor=1B1740" alt="Git">
-<img src="https://img.shields.io/badge/GitHub-A9C2E8?style=for-the-badge&logo=github&logoColor=1B1740" alt="GitHub">
-<img src="https://img.shields.io/badge/Linux-A9C2E8?style=for-the-badge&logo=linux&logoColor=1B1740" alt="Linux"></p>
+Gosto de levar IA para onde tem dado ou texto esperando virar decisão: serviço público, educação e acessibilidade.
 
-<table>
-<tr>
-<td valign="top" width="40%">
-<h3><img src="assets/titulo-formacao-pt.svg" alt="Formação"></h3>
-<p><b>Universidade de Brasília</b><br>Engenharia de Software</p>
-</td>
-<td valign="top" width="60%">
-<h3><img src="assets/titulo-experiencia-pt.svg" alt="Experiência"></h3>
-<p><b>Residente em IA</b><br>Residência em TIC 21 · Instituto Eldorado</p>
-<p><b>Instrutora de programação web</b><br>Programadores do Futuro (IFCV)</p>
-<p><b>Estágio na ANEEL em IA</b><br>ANEEL</p>
-<p><b>Projeto de IA para acessibilidade</b><br>UnB · DACES (Diretoria de Acessibilidade)</p>
-<p><b>Estágio em Controle Técnico de Manutenção</b><br>JF Aviation</p>
-</td>
-</tr>
-</table>
+<img src="assets/divisor-onda-2.svg" width="100%" alt="Outra onda com as cinco cores do rastro da Rafa, no sentido contrário">
+
+<h3 align="center"><img src="assets/titulo-tecnologias-pt.svg" alt="Adesivo inclinado: Tecnologias, com uma estrela verde-limão colada no canto"></h3>
+
+<p align="left"><img src="assets/tecnologias-ia-dados-pt.svg" width="620" alt="Cartela de adesivos IA e dados, em verde-limão: Python, Pandas, NumPy, TensorFlow, NLP, SQL, MySQL, Streamlit, Power BI e Excel"></p>
+
+<p align="right"><img src="assets/tecnologias-web-pt.svg" width="580" alt="Cartela de adesivos Web, em rosa: JavaScript, HTML, CSS, React, Vite, Node.js, Express, Flask e APIs REST"></p>
+
+<p align="center"><img src="assets/tecnologias-base-pt.svg" width="460" alt="Cartela de adesivos Base, em azul-claro: C++, Git, GitHub e Linux"></p>
+
+<img src="assets/divisor-rafa-trajetoria-pt.svg" width="100%" alt="A Rafa, a baleia-avião, sobe feliz no fim de um rastro colorido e diz num balão: Da manutenção de aviões à IA: tá tudo aqui.">
+
+<h3 align="center"><img src="assets/trajetoria-pt.svg" width="780" alt="Formação e Experiência. Num painel escuro, a Rafa voa por um caminho pontilhado em zigue-zague e deixa um rastro colorido. Cada parada é uma etiqueta creme. Em Formação: Universidade de Brasília, Engenharia de Software. Em Experiência, nesta ordem: Residente em IA, Residência em TIC 21 · Instituto Eldorado; Instrutora de programação web, Programadores do Futuro (IFCV); Estágio na ANEEL em IA, ANEEL; Projeto de IA para acessibilidade, UnB · DACES (Diretoria de Acessibilidade); Estágio em Controle Técnico de Manutenção, JF Aviation."></h3>
+
+<img src="assets/divisor-rafa-projetos-pt.svg" width="100%" alt="A Rafa, virada para a esquerda e de bico para baixo, aponta para os projetos e diz num balão: Começa pelo detector de fake news: fiz o modelo, a API e a extensão.">
 
 <h3><img src="assets/fitas-projetos-pt.svg" width="100%" alt="Sumário de projetos: seis fitas inclinadas, cada uma de uma cor, com o nome de um projeto repetido entre estrelinhas: Detector de Fake News, Resume Matcher AI, Gatos vs. Cachorros, Sistema de Chamados TI, Desempenho de Escolas e Dashboard Titanic."></h3>
 

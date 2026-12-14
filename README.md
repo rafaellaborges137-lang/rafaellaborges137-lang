@@ -1,4 +1,4 @@
-<a href="https://rafaellaborges137-lang.github.io"><img src="assets/header-en.svg" width="100%" alt="Animated portfolio banner. Against a night sky that fades from dark blue to purple, the name RAFAELLA BORGES is set in large lime letters with a pink shadow, above the subtitle Software Engineering · Applied AI. Diagonal ribbons cross the corners, a blue badge reading AI · DATA · WEB spins around a pink star, and small stars are scattered around. Rafa, a blue whale shaped like an airplane, flies in trailing a rainbow, says hi!, splash! and woohoo!, then takes off to the right. Opens the portfolio."></a>
+<a href="https://rafaellaborges137-lang.github.io"><img src="assets/header-en.svg" width="100%" alt="Animated portfolio banner. Against a night sky that fades from dark blue to purple, the name RAFAELLA BORGES is set in large lime letters with a pink shadow, above the subtitle Software Engineering · Applied AI. Diagonal ribbons cross the corners, a blue badge reading AI · DATA · WEB spins around a pink star, and small stars are scattered around. Rafa, a blue whale shaped like an airplane, flies in with a rainbow streaming from her tail, says hi!, splash! and woohoo!, then takes off to the right. Opens the portfolio."></a>
 
 <p align="center">
   <a href="README.md"><img src="assets/idioma-en-atual.svg" alt="English, current language"></a>
@@ -11,59 +11,35 @@
   <img src="assets/pilula-web-en.svg" alt="Web Development">
 </p>
 
-<h3><img src="assets/titulo-sobre-en.svg" alt="About me: Rafaella Borges"></h3>
+<img src="assets/divisor-onda-1.svg" width="100%" alt="A wave in the five colors of Rafa's rainbow trail: lime, light blue, hot pink, pink and violet, with small stars around it">
 
-My focus in Software Engineering is <mark><b>applied AI</b></mark>: taking a problem from the business question to a working prototype, which means defining the goal, preparing the data, training and evaluating models, and presenting the results. I did this in teams during the TIC 21 Residency at Instituto Eldorado, working with machine learning, NLP and generative AI, and at UnB I joined a DACES project that set out to use AI to make math and science materials accessible to blind and low-vision learners.
+<h3><img src="assets/titulo-sobre-en.svg" alt="Tilted sticker: About me, Rafaella Borges"></h3>
 
-I also teach <mark><b>web programming</b></mark> at Programadores do Futuro, where the goal is for every learner in the class to leave with a website of her own. I like putting AI to work wherever data or text has to turn into a decision, from public services to education and accessibility.
+Hi! I'm Rafaella ✦
 
-<h3><img src="assets/titulo-tecnologias-en.svg" alt="Tech stack"></h3>
+My corner of Software Engineering is <mark><b>applied AI</b></mark>: taking a real question all the way to a prototype that works.
 
-<p><b><i>AI &amp; data</i></b><br>
-<img src="https://img.shields.io/badge/Python-D4EC80?style=for-the-badge&logo=python&logoColor=1B1740" alt="Python">
-<img src="https://img.shields.io/badge/Pandas-D4EC80?style=for-the-badge&logo=pandas&logoColor=1B1740" alt="Pandas">
-<img src="https://img.shields.io/badge/NumPy-D4EC80?style=for-the-badge&logo=numpy&logoColor=1B1740" alt="NumPy">
-<img src="https://img.shields.io/badge/TensorFlow-D4EC80?style=for-the-badge&logo=tensorflow&logoColor=1B1740" alt="TensorFlow">
-<img src="https://img.shields.io/badge/NLP-D4EC80?style=for-the-badge" alt="NLP">
-<img src="https://img.shields.io/badge/SQL-D4EC80?style=for-the-badge" alt="SQL">
-<img src="https://img.shields.io/badge/MySQL-D4EC80?style=for-the-badge&logo=mysql&logoColor=1B1740" alt="MySQL">
-<img src="https://img.shields.io/badge/Streamlit-D4EC80?style=for-the-badge&logo=streamlit&logoColor=1B1740" alt="Streamlit">
-<img src="https://img.shields.io/badge/Power_BI-D4EC80?style=for-the-badge" alt="Power BI">
-<img src="https://img.shields.io/badge/Excel-D4EC80?style=for-the-badge" alt="Excel"></p>
+At the TIC 21 Residency at Instituto Eldorado, I went through that whole journey as part of a team: defining the goal, preparing the data, training and evaluating machine learning, NLP and generative AI models, and presenting the results. At UnB, I joined a DACES project that set out to use AI to make math and science materials accessible to blind and low-vision learners.
 
-<p><b><i>Web</i></b><br>
-<img src="https://img.shields.io/badge/JavaScript-F5B8DC?style=for-the-badge&logo=javascript&logoColor=1B1740" alt="JavaScript">
-<img src="https://img.shields.io/badge/HTML-F5B8DC?style=for-the-badge&logo=html5&logoColor=1B1740" alt="HTML">
-<img src="https://img.shields.io/badge/CSS-F5B8DC?style=for-the-badge&logo=css&logoColor=1B1740" alt="CSS">
-<img src="https://img.shields.io/badge/React-F5B8DC?style=for-the-badge&logo=react&logoColor=1B1740" alt="React">
-<img src="https://img.shields.io/badge/Vite-F5B8DC?style=for-the-badge&logo=vite&logoColor=1B1740" alt="Vite">
-<img src="https://img.shields.io/badge/Node.js-F5B8DC?style=for-the-badge&logo=nodedotjs&logoColor=1B1740" alt="Node.js">
-<img src="https://img.shields.io/badge/Express-F5B8DC?style=for-the-badge&logo=express&logoColor=1B1740" alt="Express">
-<img src="https://img.shields.io/badge/Flask-F5B8DC?style=for-the-badge&logo=flask&logoColor=1B1740" alt="Flask">
-<img src="https://img.shields.io/badge/REST_APIs-F5B8DC?style=for-the-badge" alt="REST APIs"></p>
+I also teach <mark><b>web programming</b></mark> at Programadores do Futuro, where the goal is for every girl in the class to leave with her own website.
 
-<p><b><i>Core</i></b><br>
-<img src="https://img.shields.io/badge/C%2B%2B-A9C2E8?style=for-the-badge&logo=cplusplus&logoColor=1B1740" alt="C++">
-<img src="https://img.shields.io/badge/Git-A9C2E8?style=for-the-badge&logo=git&logoColor=1B1740" alt="Git">
-<img src="https://img.shields.io/badge/GitHub-A9C2E8?style=for-the-badge&logo=github&logoColor=1B1740" alt="GitHub">
-<img src="https://img.shields.io/badge/Linux-A9C2E8?style=for-the-badge&logo=linux&logoColor=1B1740" alt="Linux"></p>
+I like bringing AI to places where data or text is waiting to become a decision: public services, education and accessibility.
 
-<table>
-<tr>
-<td valign="top" width="40%">
-<h3><img src="assets/titulo-formacao-en.svg" alt="Education"></h3>
-<p><b>University of Brasília (UnB)</b><br>Software Engineering</p>
-</td>
-<td valign="top" width="60%">
-<h3><img src="assets/titulo-experiencia-en.svg" alt="Experience"></h3>
-<p><b>AI Resident</b><br>TIC 21 Residency · Instituto Eldorado</p>
-<p><b>Web Programming Instructor</b><br>Programadores do Futuro (IFCV)</p>
-<p><b>AI Intern at ANEEL</b><br>Brazilian Electricity Regulatory Agency</p>
-<p><b>AI for Accessibility Project</b><br>UnB · DACES (Accessibility Office)</p>
-<p><b>Technical Maintenance Control Intern</b><br>JF Aviation</p>
-</td>
-</tr>
-</table>
+<img src="assets/divisor-onda-2.svg" width="100%" alt="Another wave in the five colors of Rafa's rainbow trail, flowing the other way">
+
+<h3 align="center"><img src="assets/titulo-tecnologias-en.svg" alt="Tilted sticker: Tech stack, with a lime star stuck on the corner"></h3>
+
+<p align="left"><img src="assets/tecnologias-ia-dados-en.svg" width="620" alt="Sticker sheet AI and data, in lime: Python, Pandas, NumPy, TensorFlow, NLP, SQL, MySQL, Streamlit, Power BI and Excel"></p>
+
+<p align="right"><img src="assets/tecnologias-web-en.svg" width="580" alt="Sticker sheet Web, in pink: JavaScript, HTML, CSS, React, Vite, Node.js, Express, Flask and REST APIs"></p>
+
+<p align="center"><img src="assets/tecnologias-base-en.svg" width="460" alt="Sticker sheet Core, in light blue: C++, Git, GitHub and Linux"></p>
+
+<img src="assets/divisor-rafa-trajetoria-en.svg" width="100%" alt="Rafa the airplane whale climbs happily at the end of a rainbow trail and says in a speech bubble: From aircraft maintenance to AI: it's all here.">
+
+<h3 align="center"><img src="assets/trajetoria-en.svg" width="780" alt="Education and Experience. On a dark panel, Rafa flies along a zigzag dotted path and leaves a rainbow trail behind her. Each stop is a cream label. Under Education: University of Brasília (UnB), Software Engineering. Under Experience, in this order: AI Resident, TIC 21 Residency · Instituto Eldorado; Web Programming Instructor, Programadores do Futuro (IFCV); AI Intern at ANEEL, Brazilian Electricity Regulatory Agency; AI for Accessibility Project, UnB · DACES (Accessibility Office); Technical Maintenance Control Intern, JF Aviation."></h3>
+
+<img src="assets/divisor-rafa-projetos-en.svg" width="100%" alt="Rafa, facing left with her nose tipped down, points at the projects and says in a speech bubble: Start with the fake news detector: I built the model, the API and the extension.">
 
 <h3><img src="assets/fitas-projetos-en.svg" width="100%" alt="Projects: six tilted ribbons, each in its own color, repeating the name of one project between small stars: Fake News Detector, Resume Matcher AI, Cats vs. Dogs, IT Ticket System, School Performance Analysis and Titanic Dashboard."></h3>
 
